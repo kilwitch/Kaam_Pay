@@ -80,4 +80,3 @@ import('./app').then(async ({ default: app }) => {
 
   bootstrap();
 });
-

@@ -88,9 +88,7 @@ export function useNotifications() {
   // ── Mark single notification as read ────────────────────────────────────
   const markOneRead = async (id: string) => {
     try {
-      setNotifications((prev) =>
-        prev.map((n) => (n.id === id ? { ...n, isRead: true } : n)),
-      );
+      setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, isRead: true } : n)));
       await api.patch(`/notifications/${id}/read`);
     } catch {
       toast.error('Failed to mark notification as read');

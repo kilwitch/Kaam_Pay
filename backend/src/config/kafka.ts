@@ -84,4 +84,3 @@ export async function ensureKafkaTopics(): Promise<void> {
     await admin.disconnect().catch(() => {});
   }
 }
-

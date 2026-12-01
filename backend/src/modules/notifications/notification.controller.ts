@@ -11,10 +11,7 @@ import { catchAsync } from '../../common/utils/catchAsync';
 import { sendSuccess } from '../../common/utils/apiResponse';
 import { AppError, ErrorCode } from '../../error/AppError';
 import { NotificationService } from './notification.service';
-import {
-  getNotificationsQuerySchema,
-  markOneReadParamsSchema,
-} from './notification.validation';
+import { getNotificationsQuerySchema, markOneReadParamsSchema } from './notification.validation';
 
 /**
  * GET /api/notifications

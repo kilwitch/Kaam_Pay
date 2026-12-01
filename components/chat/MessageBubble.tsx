@@ -23,7 +23,6 @@ export function MessageBubble({ message, isOwn }: MessageBubbleProps) {
   return (
     <div className={`flex ${isOwn ? 'justify-end' : 'justify-start'} mb-2 group`}>
       <div className={`flex flex-col gap-1.5 max-w-[78%] ${isOwn ? 'items-end' : 'items-start'}`}>
-
         {/* File attachments (shown above text) */}
         {message.attachments.map((att) => (
           <AttachmentPreview key={att.publicId} attachment={att} />
@@ -34,9 +33,10 @@ export function MessageBubble({ message, isOwn }: MessageBubbleProps) {
           <div
             className={`
               px-4 py-2.5 rounded-2xl text-sm leading-relaxed whitespace-pre-wrap break-words
-              ${isOwn
-                ? 'bg-[#4a4bd7] text-white rounded-br-xs shadow-sm font-normal'
-                : 'bg-white text-slate-800 border border-slate-200/90 rounded-bl-xs shadow-xs font-normal'
+              ${
+                isOwn
+                  ? 'bg-[#4a4bd7] text-white rounded-br-xs shadow-sm font-normal'
+                  : 'bg-white text-slate-800 border border-slate-200/90 rounded-bl-xs shadow-xs font-normal'
               }
             `}
           >

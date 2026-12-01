@@ -227,7 +227,9 @@ export function ChatWindow({ orderId, currentUserId, otherUser }: ChatWindowProp
               </button>
             </div>
           ))}
-          <p className="text-[11px] font-medium text-slate-400 ml-auto">{files.length}/5 files attached</p>
+          <p className="text-[11px] font-medium text-slate-400 ml-auto">
+            {files.length}/5 files attached
+          </p>
         </div>
       )}
 

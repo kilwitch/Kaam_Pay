@@ -34,10 +34,7 @@ export const getChatHistory = catchAsync(async (req: Request, res: Response) => 
     throw new AppError('Invalid order ID', 400, ErrorCode.VALIDATION_ERROR);
   }
 
-  const { messages } = await ChatService.getChatHistory(
-    paramsValidation.data.orderId,
-    req.user.id,
-  );
+  const { messages } = await ChatService.getChatHistory(paramsValidation.data.orderId, req.user.id);
 
   sendSuccess(res, 200, 'Chat history loaded successfully', messages);
 });
@@ -104,11 +101,7 @@ export const downloadChatAttachment = catchAsync(async (req: Request, res: Respo
 
   const queryValidation = downloadAttachmentQuerySchema.safeParse(req.query);
   if (!queryValidation.success) {
-    throw new AppError(
-      'Attachment URL or publicId is required',
-      400,
-      ErrorCode.VALIDATION_ERROR,
-    );
+    throw new AppError('Attachment URL or publicId is required', 400, ErrorCode.VALIDATION_ERROR);
   }
 
   const { downloadSourceUrl, encodedFileName } = ChatService.prepareAttachmentDownload(

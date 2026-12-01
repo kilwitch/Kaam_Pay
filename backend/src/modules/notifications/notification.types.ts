@@ -13,7 +13,9 @@ export const NOTIFICATION_TYPES = {
   NEW_REVIEW: 'NEW_REVIEW',
 } as const;
 
-export type NotificationType = (typeof NOTIFICATION_TYPES)[keyof typeof NOTIFICATION_TYPES] | string;
+export type NotificationType =
+  | (typeof NOTIFICATION_TYPES)[keyof typeof NOTIFICATION_TYPES]
+  | string;
 
 export interface CreateNotificationInput {
   userId: string;

@@ -17,7 +17,9 @@ async function runOfflineNotificationTest() {
   // 1. Fetch or create a test recipient and sender from the database
   const users = await prisma.user.findMany({ take: 2 });
   if (users.length < 2) {
-    throw new Error('At least 2 users required in the database to test counterparty notifications.');
+    throw new Error(
+      'At least 2 users required in the database to test counterparty notifications.',
+    );
   }
 
   const [sender, recipient] = users;
@@ -109,7 +111,9 @@ async function runOfflineNotificationTest() {
     // Give consumer group 2 seconds to complete partition assignment
     await new Promise((r) => setTimeout(r, 2000));
 
-    console.log(`🚀 Publishing offline notification to Kafka topic: ${KAFKA_TOPIC_OFFLINE_NOTIFICATIONS}...`);
+    console.log(
+      `🚀 Publishing offline notification to Kafka topic: ${KAFKA_TOPIC_OFFLINE_NOTIFICATIONS}...`,
+    );
     await producer.send({
       topic: KAFKA_TOPIC_OFFLINE_NOTIFICATIONS,
       messages: [

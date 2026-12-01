@@ -16,13 +16,10 @@ export const initChatSchema = z
     freelancerId: z.string().optional(),
     gigId: z.string().optional(),
   })
-  .refine(
-    (data) => Boolean(data.orderId || (data.freelancerId && data.gigId)),
-    {
-      message: 'Provide either orderId or both freelancerId and gigId',
-      path: ['orderId'],
-    },
-  );
+  .refine((data) => Boolean(data.orderId || (data.freelancerId && data.gigId)), {
+    message: 'Provide either orderId or both freelancerId and gigId',
+    path: ['orderId'],
+  });
 
 export type InitChatSchemaInput = z.infer<typeof initChatSchema>;
 
@@ -32,12 +29,9 @@ export const downloadAttachmentQuerySchema = z
     fileName: z.string().optional(),
     publicId: z.string().optional(),
   })
-  .refine(
-    (data) => Boolean(data.url || data.publicId),
-    {
-      message: 'Attachment URL or publicId is required',
-      path: ['url'],
-    },
-  );
+  .refine((data) => Boolean(data.url || data.publicId), {
+    message: 'Attachment URL or publicId is required',
+    path: ['url'],
+  });
 
 export type DownloadAttachmentQueryInput = z.infer<typeof downloadAttachmentQuerySchema>;

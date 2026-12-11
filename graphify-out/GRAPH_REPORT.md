@@ -1,16 +1,16 @@
-# Graph Report - Kaam_Pay  (2026-09-18)
+# Graph Report - Kaam_Pay  (2026-12-11)
 
 ## Corpus Check
-- 156 files · ~42,280 words
+- 190 files · ~67,955 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 716 nodes · 813 edges · 237 communities (76 shown, 161 thin omitted)
+- 967 nodes · 1333 edges · 252 communities (88 shown, 164 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 3 edges (avg confidence: 0.5)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6392c1fa`
+- Built from commit: `acd78d4a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -72,6 +72,7 @@
 - [[_COMMUNITY_Community 75|Community 75]]
 - [[_COMMUNITY_Community 76|Community 76]]
 - [[_COMMUNITY_Community 78|Community 78]]
+- [[_COMMUNITY_Community 81|Community 81]]
 - [[_COMMUNITY_Community 88|Community 88]]
 - [[_COMMUNITY_note-composer|note-composer]]
 - [[_COMMUNITY_Community 93|Community 93]]
@@ -196,59 +197,72 @@
 - [[_COMMUNITY_exclude|exclude]]
 - [[_COMMUNITY_include|include]]
 - [[_COMMUNITY_token|token]]
+- [[_COMMUNITY_order.controller.ts|order.controller.ts]]
+- [[_COMMUNITY_page.tsx|page.tsx]]
+- [[_COMMUNITY_OrderService|OrderService]]
+- [[_COMMUNITY_3. Order Lifecycle State Machine & Escrow Logic|3. Order Lifecycle State Machine & Escrow Logic]]
+- [[_COMMUNITY_3. Core Engineering Logic & Design Patterns|3. Core Engineering Logic & Design Patterns]]
+- [[_COMMUNITY_axios.ts|axios.ts]]
+- [[_COMMUNITY_page.tsx|page.tsx]]
+- [[_COMMUNITY_page.tsx|page.tsx]]
+- [[_COMMUNITY_Step2_Experience.tsx|Step2_Experience.tsx]]
+- [[_COMMUNITY_Step2_Skills.tsx|Step2_Skills.tsx]]
+- [[_COMMUNITY_Step3_Purpose.tsx|Step3_Purpose.tsx]]
+- [[_COMMUNITY_seed.ts|seed.ts]]
+- [[_COMMUNITY_kafka|kafka]]
 
 ## God Nodes (most connected - your core abstractions)
-1. `AppError` - 19 edges
-2. `compilerOptions` - 16 edges
-3. `compilerOptions` - 14 edges
-4. `api` - 14 edges
-5. `Gig` - 11 edges
-6. `ErrorCode` - 10 edges
-7. `useAuth()` - 10 edges
-8. `getSocket()` - 8 edges
-9. `connectSocket()` - 8 edges
-10. `requireAuth()` - 7 edges
+1. `AppError` - 27 edges
+2. `OrderService` - 21 edges
+3. `formatPrice()` - 19 edges
+4. `ErrorCode` - 17 edges
+5. `api` - 17 edges
+6. `compilerOptions` - 16 edges
+7. `compilerOptions` - 14 edges
+8. `Gig` - 12 edges
+9. `OrderItem` - 12 edges
+10. `ChatService` - 11 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `MyOrdersPage()` --calls--> `formatPrice()`  [EXTRACTED]
+  app/orders/page.tsx → components/find-work/utils.ts
 - `LoginPage()` --calls--> `useAuth()`  [EXTRACTED]
   app/(auth)/login/page.tsx → hooks/useAuth.ts
 - `RegisterForm()` --calls--> `useAuth()`  [EXTRACTED]
   app/(auth)/register/page.tsx → hooks/useAuth.ts
-- `BookmarkBtnProps` --references--> `Gig`  [EXTRACTED]
-  components/find-work/BookmarkBtn.tsx → types/gig.ts
-- `GigCardProps` --references--> `Gig`  [EXTRACTED]
-  components/find-work/GigCard.tsx → types/gig.ts
-- `DashboardPage()` --calls--> `useAuth()`  [EXTRACTED]
-  app/dashboard/page.tsx → hooks/useAuth.ts
+- `CheckoutPage()` --calls--> `formatPrice()`  [EXTRACTED]
+  app/checkout/[gigId]/page.tsx → components/find-work/utils.ts
+- `OrderListEntry` --references--> `OrderItem`  [EXTRACTED]
+  app/dashboard/page.tsx → types/order.ts
 
 ## Import Cycles
 - None detected.
 
-## Communities (237 total, 161 thin omitted)
+## Communities (252 total, 164 thin omitted)
 
 ### Community 0 - "Community 0"
-Cohesion: 0.14
-Nodes (26): FindWorkPage(), BookmarkBtn(), BookmarkBtnProps, DEFAULT_FILTERS, FilterDrawer(), FilterDrawerProps, Filters, FullModal() (+18 more)
+Cohesion: 0.09
+Nodes (38): CheckoutPage(), CheckoutPageProps, RazorpayOptions, RazorpayResponse, Window, FindWorkPage(), EscrowBadge(), FreelancerCard() (+30 more)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.07
-Nodes (38): SessionUser, Conversation, MessagesContent(), OtherUser, FullUser, Gig, UserProfile, AppNavbar() (+30 more)
+Cohesion: 0.11
+Nodes (23): MessagesContent(), AttachmentPreview(), AttachmentPreviewProps, ChatWindow(), ChatWindowProps, OtherUser, MessageBubble(), MessageBubbleProps (+15 more)
 
 ### Community 6 - "Community 6"
-Cohesion: 0.13
-Nodes (12): getCategoriesController, getFreelancerDetailsController, getGigDetailsController, searchFreelancersController, searchGigsController, ClientService, FreelancerSearchFilters, GigSearchFilters (+4 more)
+Cohesion: 0.16
+Nodes (10): getCategoriesController, getFreelancerDetailsController, getGigDetailsController, searchFreelancersController, searchGigsController, ClientService, FreelancerSearchInput, freelancerSearchSchema (+2 more)
 
 ### Community 8 - "Community 8"
-Cohesion: 0.05
-Nodes (41): dependencies, axios, better-auth, cors, dotenv, express, framer-motion, helmet (+33 more)
+Cohesion: 0.04
+Nodes (44): razorpay, dependencies, axios, better-auth, cloudinary, cors, dotenv, express (+36 more)
 
 ### Community 10 - "Community 10"
 Cohesion: 0.07
-Nodes (20): kafka, kafkaConsumer, kafkaProducer, globalForPrisma, pubClient, subClient, AttachmentPayload, ChatMessagePayload (+12 more)
+Nodes (31): isKafkaConfigured, kafkaConsumer, kafkaProducer, isRedisConfigured, pubClient, subClient, ChatService, AttachmentPayload (+23 more)
 
 ### Community 14 - "Community 14"
-Cohesion: 0.21
-Nodes (13): ALLOWED_MIMES, CloudinaryResult, fileFilter(), getFileType(), getResourceType(), uploadMiddleware, uploadToCloudinary(), downloadChatAttachment() (+5 more)
+Cohesion: 0.15
+Nodes (18): ALLOWED_MIMES, CloudinaryResult, fileFilter(), getFileType(), getResourceType(), uploadMiddleware, uploadToCloudinary(), downloadChatAttachment (+10 more)
 
 ### Community 16 - "Community 16"
 Cohesion: 0.20
@@ -256,39 +270,39 @@ Nodes (7): adapter, FREELANCERS, FreelancerSeed, GIGS, GigSeed, pool, prisma
 
 ### Community 23 - "Community 23"
 Cohesion: 0.09
-Nodes (21): husky.sh script, devDependencies, eslint, eslint-config-next, eslint-config-prettier, eslint-plugin-prettier, husky, lint-staged (+13 more)
+Nodes (22): husky.sh script, devDependencies, eslint, eslint-config-next, eslint-config-prettier, eslint-plugin-prettier, husky, lint-staged (+14 more)
 
 ### Community 26 - "Community 26"
 Cohesion: 0.10
 Nodes (19): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+11 more)
 
 ### Community 28 - "Community 28"
-Cohesion: 0.09
-Nodes (23): allowedOrigins, app, requireAuth(), Auth, router, AuthService, toPublicUser(), AuthenticatedUser (+15 more)
+Cohesion: 0.08
+Nodes (30): allowedOrigins, app, authorize(), requireAuth(), Auth, router, AuthService, toPublicUser() (+22 more)
 
 ### Community 31 - "Community 31"
 Cohesion: 0.11
 Nodes (17): compilerOptions, baseUrl, esModuleInterop, lib, module, moduleResolution, noEmit, outDir (+9 more)
 
 ### Community 37 - "Community 37"
-Cohesion: 0.07
-Nodes (19): OnboardingData, SplitScreenLayout(), SplitScreenLayoutProps, STEP_INFOS, RULES, Step1_Rules(), Step1Props, Step1Props (+11 more)
+Cohesion: 0.12
+Nodes (11): OnboardingData, SplitScreenLayout(), SplitScreenLayoutProps, STEP_INFOS, RULES, Step1_Rules(), Step1Props, Step1Props (+3 more)
 
 ### Community 38 - "Community 38"
-Cohesion: 0.13
-Nodes (16): LoginPage(), RegisterForm(), DashboardPage(), SessionUser, RegisterForm(), RoleGuardProps, LoginPayload, RegisterPayload (+8 more)
+Cohesion: 0.16
+Nodes (13): LoginPage(), RegisterForm(), DashboardPage(), RegisterForm(), LoginPayload, RegisterPayload, useAuth(), AuthState (+5 more)
 
 ### Community 60 - "Community 60"
-Cohesion: 0.33
-Nodes (5): Deployment, Development, Getting Started, Learn More, Next.js Application
+Cohesion: 0.11
+Nodes (17): 🔍 1. Client Discovery & Marketplace (`/find-work`), 1. Configure Environment Variables, 🎨 2. Freelancer Workspace & Gig Creation (`/dashboard/create-gig`), 2. Install Dependencies, 3. Initialize Database Migrations & Seeds, 👤 3. Profile Customization & Onboarding (`/profile` & `/onboarding`), 4. Run Development Servers, 🔑 4. Session & Authentication Core (+9 more)
 
 ### Community 64 - "Community 64"
 Cohesion: 0.40
 Nodes (4): { config }, envPath, { resolve }, result
 
 ### Community 70 - "Community 70"
-Cohesion: 0.08
-Nodes (27): ErrorBody, sendSuccess(), SuccessResponse, AsyncHandler, catchAsync(), AppError, ErrorCode, STATUS_TO_CODE (+19 more)
+Cohesion: 0.05
+Nodes (42): ErrorBody, sendSuccess(), SuccessResponse, AsyncHandler, catchAsync(), globalForPrisma, AppError, ErrorCode (+34 more)
 
 ### Community 74 - "Community 74"
 Cohesion: 0.19
@@ -302,29 +316,73 @@ Nodes (3): inter, manrope, metadata
 Cohesion: 0.40
 Nodes (4): LoginInput, loginSchema, RegisterInput, registerSchema
 
+### Community 81 - "Community 81"
+Cohesion: 0.12
+Nodes (16): 🏗️ 1. Complete System Architecture & Tech Stack, 📁 2. Folder-by-Folder Directory Analysis, 🛠️ 3. Feature-by-Feature Implementation State, 📊 4. Graphify Structural Insights (From `graphify-out/`), 📜 5. Operational Conventions & Development Rules, Asynchronous Safety, Context State - KaamPay (June 2026), 🗃️ Database & Seeding (+8 more)
+
 ### Community 224 - "Community 224"
-Cohesion: 0.33
-Nodes (5): [2026-05-29] Freelancer Profile Page Redesign & Git Setup Fixes, [2026-05-29] Gig & Project Creation Feature (Backend, Cloudinary, and Frontend), [2026-09-18] Real-Time Chat Debugging & Media Download Enhancements, [2026-09-18] Real-Time Messaging, Notification Integration & Messages Page, Action Register
+Cohesion: 0.29
+Nodes (6): [2026-05-29] Freelancer Profile Page Redesign & Git Setup Fixes, [2026-05-29] Gig & Project Creation Feature (Backend, Cloudinary, and Frontend), [2026-09-18] Real-Time Chat Debugging & Media Download Enhancements, [2026-09-18] Real-Time Messaging, Notification Integration & Messages Page, [2026-11-13] Kafka & Redis Resilience Implementation & Backend Startup, Action Register
+
+### Community 237 - "order.controller.ts"
+Cohesion: 0.09
+Nodes (35): cancelOrder, completeOrder, createOrder, disputeOrder, failPayment, getEarnings, getMyOrders, getOrder (+27 more)
+
+### Community 238 - "page.tsx"
+Cohesion: 0.16
+Nodes (17): OrderWorkspacePageProps, DeliverablesCard(), DeliverablesCardProps, OrderActionsPanel(), OrderActionsPanelProps, OrderDetailsSummary(), OrderDetailsSummaryProps, OrderTimeline() (+9 more)
+
+### Community 239 - "OrderService"
+Cohesion: 0.15
+Nodes (6): autoCompleteSubmittedOrders(), startOrderCronJobs(), formatOrderPricing(), OrderService, CreateOrderInput, runIntegrationTest()
+
+### Community 240 - "3. Order Lifecycle State Machine & Escrow Logic"
+Cohesion: 0.10
+Nodes (19): 1. Architecture & Graphify Overview, 2. End-to-End Escrow Payment Flow, 3. Order Lifecycle State Machine & Escrow Logic, 4. Core Engineering Logic & Patterns to Highlight, 5. Important Interview Questions & Answers, A. Escrow & Razorpay Security, API & Gateway Sequence Diagram, Auto-Completion Cron (`backend/src/modules/order/order.cron.ts`) (+11 more)
+
+### Community 241 - "3. Core Engineering Logic & Design Patterns"
+Cohesion: 0.11
+Nodes (18): 1. Architecture & Graphify Overview, 1. Cookie-Based WebSocket Authentication, 2. Dual-Room Topology (`user_{id}` vs. `order_{id}`), 2. System Flow Diagrams, 3. Core Engineering Logic & Design Patterns, 3. Horizontal Scaling with Redis Pub/Sub Adapter, 4. Event-Driven Decoupling with Kafka (+ Graceful Dev Fallback), 4. Top 20 Important Interview Questions & Answers (+10 more)
+
+### Community 242 - "axios.ts"
+Cohesion: 0.17
+Nodes (10): SessionUser, Conversation, OtherUser, AppNavbar(), AppNavbarProps, api, AuthService, LoginPayload (+2 more)
+
+### Community 243 - "page.tsx"
+Cohesion: 0.14
+Nodes (11): EarningsSummary, FreelancerGig, OrderListEntry, SessionUser, FullUser, Gig, UserProfile, Footer() (+3 more)
+
+### Community 244 - "page.tsx"
+Cohesion: 0.40
+Nodes (4): EarningsSummary, MyOrdersPage(), OrderListEntry, SessionUser
+
+### Community 245 - "Step2_Experience.tsx"
+Cohesion: 0.67
+Nodes (3): EXPERIENCE_OPTIONS, Step2_Experience(), Step2Props
+
+### Community 247 - "Step3_Purpose.tsx"
+Cohesion: 0.67
+Nodes (3): PURPOSE_OPTIONS, Step3_Purpose(), Step3Props
 
 ## Knowledge Gaps
-- **320 isolated node(s):** `husky.sh script`, `SessionUser`, `SessionUser`, `manrope`, `inter` (+315 more)
+- **400 isolated node(s):** `husky.sh script`, `RazorpayResponse`, `RazorpayOptions`, `Window`, `CheckoutPageProps` (+395 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **161 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **164 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `dependencies` connect `Community 8` to `Community 14`?**
-  _High betweenness centrality (0.175) - this node is a cross-community bridge._
-- **Why does `axios` connect `Community 8` to `Community 1`?**
-  _High betweenness centrality (0.151) - this node is a cross-community bridge._
-- **Why does `cloudinary` connect `Community 14` to `Community 8`?**
-  _High betweenness centrality (0.114) - this node is a cross-community bridge._
-- **What connects `husky.sh script`, `SessionUser`, `SessionUser` to the rest of the system?**
-  _322 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `axios` connect `Community 8` to `axios.ts`?**
+  _High betweenness centrality (0.167) - this node is a cross-community bridge._
+- **Why does `cloudinary` connect `Community 8` to `Community 70`?**
+  _High betweenness centrality (0.099) - this node is a cross-community bridge._
+- **What connects `husky.sh script`, `RazorpayResponse`, `RazorpayOptions` to the rest of the system?**
+  _402 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09216255442670537 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.06610169491525424 - nodes in this community are weakly interconnected._
-- **Should `Community 6` be split into smaller, more focused modules?**
-  _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.11363636363636363 - nodes in this community are weakly interconnected._
+- **Should `Community 8` be split into smaller, more focused modules?**
+  _Cohesion score 0.043478260869565216 - nodes in this community are weakly interconnected._
+- **Should `Community 10` be split into smaller, more focused modules?**
+  _Cohesion score 0.0663265306122449 - nodes in this community are weakly interconnected._
